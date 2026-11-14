@@ -1,0 +1,16 @@
+# Local credentials and environment settings
+.env
+.env.*
+!.env.example
+.openai/
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary files and dependencies
+node_modules/
+*.log
+*.tmp
