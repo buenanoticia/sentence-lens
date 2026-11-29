@@ -2,7 +2,7 @@
 
 英語・スペイン語・台湾華語（繁体字中国語）の文章を貼り付け、文の構造や熟語を確認できる、日本語話者向けの学習支援ビューアです。
 
-[公開中のSites版を開く](https://syntax-lens-english-20261114.evencycle3.chatgpt.site)（所有者のみアクセスできる非公開サイト）
+[公開中の GitHub Pages 版を開く](https://buenanoticia.github.io/sentence-lens/)
 
 ## 主な機能
 
@@ -75,9 +75,13 @@ cd sentence-lens
 python3 -m http.server 8000 --directory dist
 ```
 
-ブラウザで <http://localhost:8000> を開きます。非公開リポジトリのため、cloneには自分のGitHubアカウントでの認証が必要です。
+ブラウザで <http://localhost:8000> を開きます。
 
-`dist` はそのまま静的ホスティング（GitHub Pages 等）で配信できる構成です。このリポジトリへのpushによるSitesの自動更新は設定していません。
+## GitHub Pages での公開・自動デプロイ
+
+`main` ブランチへ push すると、`.github/workflows/deploy-pages.yml` が自動実行され、構文チェック・自動テスト（`node tests/run_tests.js`）を通過したあとに `dist/` の内容が GitHub Pages（<https://buenanoticia.github.io/sentence-lens/>）へデプロイされます。
+
+初回のみ、リポジトリの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選択してください。
 
 ## ファイル構成
 
@@ -85,18 +89,22 @@ python3 -m http.server 8000 --directory dist
 sentence-lens/
 ├── README.md
 ├── .gitignore
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml # テスト実行＋dist/ の GitHub Pages 自動デプロイ
 ├── dist/
-│   ├── index.html       # 日本語の画面、言語・表示切り替え
-│   ├── style.css        # レイアウト、色分け、繁体字フォント指定、スマートフォン対応
-│   ├── es-analyzer.js   # スペイン語 形態素・活用・構文解析エンジン
-│   ├── zh-analyzer.js   # 台湾華語 語彙辞書・分詞・ピンイン/注音変換・構文解析エンジン
-│   ├── languages.js     # スペイン語・台湾華語のサンプル、熟語辞書、解析エントリーポイント
-│   └── app.js           # 画面制御、英語解析、ルビ描画、ポップアップ、保存
+│   ├── .nojekyll            # GitHub Pages での静的ファイル直接配信設定
+│   ├── index.html           # 日本語の画面、言語・表示切り替え
+│   ├── style.css            # レイアウト、色分け、繁体字フォント指定、スマートフォン対応
+│   ├── es-analyzer.js       # スペイン語 形態素・活用・構文解析エンジン
+│   ├── zh-analyzer.js       # 台湾華語 語彙辞書・分詞・ピンイン/注音変換・構文解析エンジン
+│   ├── languages.js         # スペイン語・台湾華語のサンプル、熟語辞書、解析エントリーポイント
+│   └── app.js               # 画面制御、英語解析、ルビ描画、ポップアップ、保存
 └── tests/
-    └── run_tests.js     # Node.js 自動テスト（ES/ZH解析・注音変換・モックDOM回帰）
+    └── run_tests.js         # Node.js 自動テスト（ES/ZH解析・注音変換・モックDOM回帰）
 ```
 
-公開サイト固有の `.openai/hosting.json`、Gitの認証情報、利用者が入力した文章は、このリポジトリには含めていません。
+Gitの認証情報、APIキー、利用者が入力した文章は、このリポジトリには含めていません。
 
 ## 辞書・解説の追加
 
